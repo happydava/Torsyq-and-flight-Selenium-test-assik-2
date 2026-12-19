@@ -12,27 +12,27 @@ BLAZE_URL = "https://blazedemo.com"
 
 
 def test_book_flight(driver, wait):
-    # --- Шаг 1. Главная страница: выбираем маршрут ---
+    # Шаг 1. Главная страница, выбираем маршрут 
     driver.get(BLAZE_URL)
-    assert driver.title == "BlazeDemo"  # title checkpoint 1
+    assert driver.title == "BlazeDemo"  # title check 1
 
-    # Простой локатор: по name. Select нужен, чтобы выбрать пункт в выпадающем списке
+    #  локатор по имени name. Select нужен, чтобы выбрать пункт в выпадающем списке
     Select(driver.find_element(By.NAME, "fromPort")).select_by_visible_text("Boston")
     Select(driver.find_element(By.NAME, "toPort")).select_by_visible_text("London")
 
-    # CSS-селектор: кнопка «Find Flights»
+    # CSS-селектор -  кнопка «Find Flights»
     driver.find_element(By.CSS_SELECTOR, "input.btn-primary").click()
 
-    # --- Шаг 2. Список рейсов ---
-    wait.until(EC.title_is("BlazeDemo - reserve"))  # title checkpoint 2
+    # Шаг 2. Список рейсов
+    wait.until(EC.title_is("BlazeDemo - reserve"))  # title check 2
     heading = driver.find_element(By.TAG_NAME, "h3").text
     assert "Boston" in heading and "London" in heading
 
-    # XPath: кнопка «Choose This Flight» в первой строке таблицы
+    # XPath - кнопка «Choose This Flight» в первой строке таблицы
     driver.find_element(By.XPATH, "(//table//input[@value='Choose This Flight'])[1]").click()
 
-    # --- Шаг 3. Данные пассажира и карты ---
-    wait.until(EC.title_is("BlazeDemo Purchase"))  # title checkpoint 3
+    # Шаг 3. Данные пассажира и карты
+    wait.until(EC.title_is("BlazeDemo Purchase"))  # title check 3
 
     driver.find_element(By.ID, "inputName").send_keys("Test User")
     driver.find_element(By.ID, "address").send_keys("123 Test Street")
@@ -43,14 +43,14 @@ def test_book_flight(driver, wait):
     driver.find_element(By.ID, "creditCardNumber").send_keys("4111111111111111")  # тестовый номер карты
     driver.find_element(By.ID, "nameOnCard").send_keys("Test User")
 
-    # XPath: кнопка «Purchase Flight»
+    # XPath - кнопка «Purchase Flight»
     driver.find_element(By.XPATH, "//input[@value='Purchase Flight']").click()
 
-    # --- Шаг 4. Подтверждение ---
-    wait.until(EC.title_is("BlazeDemo Confirmation"))  # title checkpoint 4
+    # Шаг 4. Подтверждение
+    wait.until(EC.title_is("BlazeDemo Confirmation"))  # title check 4
     thanks = wait.until(EC.visibility_of_element_located((By.TAG_NAME, "h1")))
     assert "Thank you for your purchase" in thanks.text
 
-    # CSS-селектор: в таблице заказа должен быть статус
+    # CSS-селектор -  в таблице заказа должен быть статус
     order_table = driver.find_element(By.CSS_SELECTOR, "table.table").text
     assert "PendingCapture" in order_table
