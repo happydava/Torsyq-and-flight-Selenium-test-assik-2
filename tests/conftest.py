@@ -9,7 +9,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-load_dotenv()  # берёт логин и пароль из файла .env
+load_dotenv()  # берёт логин и пароль 
 
 BASE_URL = os.getenv("BASE_URL", "https://torsyq.kz").rstrip("/")
 
@@ -18,7 +18,7 @@ BASE_URL = os.getenv("BASE_URL", "https://torsyq.kz").rstrip("/")
 def driver():
     options = webdriver.ChromeOptions()
     options.add_argument("--window-size=1440,900")
-    # Окно видимое: в режиме headless (без окна) torsyq.kz не открывается.
+    # Окно видимое надо, в режиме headless (без окна) torsyq.kz не открывается.
     drv = webdriver.Chrome(options=options)
     yield drv
     drv.quit()
@@ -26,7 +26,7 @@ def driver():
 
 @pytest.fixture
 def wait(driver):
-    """Ждём появления элемента, но не дольше 15 секунд."""
+    """Ждём появления элемента, но не дольше 15 секунд"""
     return WebDriverWait(driver, 15)
 
 
@@ -40,7 +40,7 @@ def wait_until_app_ready(driver):
 
     Сначала приходит готовая страница, а кнопки начинают работать чуть позже.
     Проверяем так: кликаем в строку поиска. Если открылась панель, сайт готов.
-    Если нет, пробуем ещё раз (до 5 раз).
+    Если нет, пробуем ещё раз (до 5 раз)
     """
     for _ in range(5):
         box = WebDriverWait(driver, 15).until(
